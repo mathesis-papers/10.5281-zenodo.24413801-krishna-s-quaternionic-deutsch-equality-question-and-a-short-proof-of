@@ -1,0 +1,669 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\almosteverywhere}{\text{a.e.}}
+\title{Krishna's quaternionic Deutsch equality question\\
+and a short proof of Carvalho--Diogo--Mendes's shift consequence}
+\author{Haobo Ma\thanks{ChronoAI Pte Ltd, Singapore.}
+\and Wenlin Zhang\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}
+\date{15 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the central lower-equality part of K. Mahesh Krishna's
+Question 2.12, arXiv:2610.35881v1, p.~12, concerning Theorem 2.9,
+(11), by entropy saturation and Parseval rigidity, and give an
+alternative proof of the shift-radius consequence of Carvalho,
+Diogo and Mendes (2019, Theorem 3.7; 2021, Corollary 3.3).
+On the pointwise nonzero-coefficient domain, lower equality holds
+exactly in quaternionic dimension one with both frames unit norm
+almost everywhere; every link is then an equality.
+A norm-sensitive strengthening has the same rigidity after rescaling.
+We give the finite-mass upper criterion, the real and complex
+counterpart for Krishna's Question 2.4, arXiv:2310.01450v1, p.~4,
+and geometric lower-equality and mass-endpoint criteria for its functional
+Questions 2.10 and 2.13 under their preceding 1-bounded hypotheses.
+\end{abstract}
+
+\section{The question and its domain}
+Krishna's question concerns equality in the quaternionic continuous
+Deutsch bound \cite[Theorem 2.9, (11), and Question 2.12]{K26}.
+Its wording is ``we have equality in Inequality (11)?'';
+it is a classification question, not an asserted equality theorem.
+The inequalities are obtained from a two-vector Buzano bound and an
+entropy estimate. The issue for the central lower equality is whether
+both estimates can be saturated by Parseval frames on a common state.
+Theorem~\ref{thm:main} shows that this forces dimension one; no finite-mass
+or $\sigma$-finiteness hypothesis is imposed on the measures.
+The proof uses separate scalar integrals rather than a product-measure
+argument. The corresponding real and complex question was posed earlier
+in \cite[Question 2.4]{K23}.
+The source proves the inequality using Buzano's estimate and entropy
+bounds; the additional step here is the passage from entropy
+saturation to the dimension of the entire space. The shift formula
+below is a known consequence of \cite[Theorem 3.7]{CDM19}, followed
+by the broader radius identity of \cite[Corollary 3.3]{CDM}.
+
+Let $\mathcal Q\ne\{0\}$ be a right quaternionic Hilbert space, with
+inner product conjugate-linear in its first argument and right-linear
+in its second. Thus $\ip{y}{zq}=\ip{y}{z}q$ and
+$\ip{y}{z}=\overline{\ip{z}{y}}$ for $q\in\HH$.
+Let $(\Omega,\mu)$ and $(\Delta,\nu)$ be arbitrary measure spaces.
+A continuous Parseval frame $\tau:\Omega\to\mathcal Q$ has measurable
+coefficient maps and satisfies
+\begin{equation}\label{eq:parseval}
+ \int_\Omega\abs{\ip{\tau_\alpha}{y}}^2\,d\mu(\alpha)=\norm{y}^2
+ \qquad(y\in\mathcal Q).
+\end{equation}
+Assume that $\omega:\Delta\to\mathcal Q$ is also Parseval and that
+$\norm{\tau_\alpha}\le1$ and $\norm{\omega_\beta}\le1$ at every index.
+These are the conventions of \cite[Definitions 2.7--2.8]{K26}.
+Set
+\[
+ \mathcal Q_\tau=\{x:\ip{\tau_\alpha}{x}\ne0\text{ for every }\alpha\},
+ \qquad
+ \mathcal Q_\omega=\{x:\ip{\omega_\beta}{x}\ne0\text{ for every }\beta\}.
+\]
+Throughout, $x\ne0$ belongs to both sets, $u=x/\norm{x}$, and
+\[
+ p(\alpha)=\abs{\ip{\tau_\alpha}{u}}^2,
+ \quad q(\beta)=\abs{\ip{\omega_\beta}{u}}^2,
+ \quad c=\sup_{\alpha\in\Omega,\,\beta\in\Delta}
+          \abs{\ip{\tau_\alpha}{\omega_\beta}}.
+\]
+The supremum includes null indices. Cauchy--Schwarz and Parseval give
+$0<p,q\le1$, $\int p\,d\mu=\int q\,d\nu=1$, and $0\le c\le1$.
+In particular the two measures are nonzero and their index sets are
+nonempty. Define the entropies in nats by the nonnegative extended integrals
+\[
+ S_\tau(x)=\int_\Omega-p\log p\,d\mu,\qquad
+ S_\omega(x)=\int_\Delta-q\log q\,d\nu,
+ \qquad D(c)=-2\log\frac{1+c}{2}.
+\]
+Infinite entropies retain their infinite values. Write $m=\mu(\Omega)$
+and $n=\nu(\Delta)$, allowing infinite masses. When both are finite, the chain is
+\begin{equation}\label{eq:chain}
+ \log(mn)\ \ge\ S_\tau(x)+S_\omega(x)\ \ge\ D(c)\ \ge\ 0.
+\end{equation}
+The central lower bound and its equality criterion below also apply to
+arbitrary total masses.
+
+\begin{theorem}\label{thm:main}
+For the frames and state above, the following are equivalent:
+\begin{enumerate}
+\item $S_\tau(x)+S_\omega(x)=D(c)$;
+\item $\dim_\HH\mathcal Q=1$, $\norm{\tau_\alpha}=1$ for $\mu$-almost
+every $\alpha$, and $\norm{\omega_\beta}=1$ for $\nu$-almost every $\beta$.
+\end{enumerate}
+Under either condition, $m=n=c=1$ and $S_\tau(x)=S_\omega(x)=0$.
+Consequently every link in \eqref{eq:chain} is an equality.
+For a fixed frame pair, such a state exists if and only if condition 2
+holds and every $\tau_\alpha$ and every $\omega_\beta$ is nonzero,
+including at null indices.
+\end{theorem}
+
+\section{Entropy saturation and the proof}
+The scalar equality step is useful independently of the scalar field.
+
+\begin{lemma}\label{lem:entropy}
+Suppose $p:\Omega\to(0,1]$ and $q:\Delta\to(0,1]$ are measurable,
+have integral one, and satisfy $p(\alpha)q(\beta)\le M$ at every pair
+of indices, where $0<M\le1$. Then
+\[
+ \int-p\log p\,d\mu+\int-q\log q\,d\nu\ge-\log M.
+\]
+Equality holds precisely when there are $A,B\in(0,1]$ with $AB=M$
+such that $p=A$ $\mu$-almost everywhere and $q=B$ $\nu$-almost everywhere.
+\end{lemma}
+\begin{proof}
+For necessity, let $A=\sup_\Omega p$ and $B=\sup_\Delta q$ be the
+ordinary suprema. They exist in $(0,1]$. Taking the two suprema
+successively in $pq\le M$ gives $AB\le M$. There is an exact
+decomposition in $[0,\infty]$,
+\begin{equation}\label{eq:entropy-split}
+ \int-p\log p\,d\mu=-\log A+
+       \int p\log(A/p)\,d\mu.
+\end{equation}
+Indeed, $-p\log p=(-\log A)p+p\log(A/p)$, both terms are
+nonnegative, and $\int p=1$. The analogous identity holds for $q$.
+Writing their nonnegative remainder integrals as $R$ and $T$ yields
+\[
+ \int-p\log p\,d\mu+\int-q\log q\,d\nu
+ =-\log(AB)+R+T\ge-\log M.
+\]
+If equality holds, the right endpoint is finite, so $AB=M$ and
+$R=T=0$. A measurable nonnegative function has zero integral exactly
+when it vanishes almost everywhere. Since $p>0$ and $q>0$, the
+vanishing remainders imply $p=A$ and $q=B$ almost everywhere.
+Conversely, if such constants exist, $A\mu(\Omega)=B\nu(\Delta)=1$
+and direct integration gives the two entropies $-\log A$ and $-\log B$.
+No product measure or mass finiteness assumption was used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We first obtain the coefficient product bound, including its saturation
+information. For a unit vector $u$ and vectors $a,b$, put
+$a_0=a-u\ip{u}{a}$ and $b_0=b-u\ip{u}{b}$.
+Orthogonal decomposition and quaternionic multiplication give
+\[
+ \norm{a_0}^2=\norm{a}^2-\abs{\ip{u}{a}}^2,
+ \qquad
+ \ip{a_0}{b_0}=\ip{a}{b}-\overline{\ip{u}{a}}\ip{u}{b}.
+\]
+Set $r=\abs{\ip{u}{a}}$ and $t=\abs{\ip{u}{b}}$.
+The triangle and Cauchy--Schwarz inequalities, followed by
+Cauchy--Schwarz in $\mathbb R^2$, give
+\[
+ rt\le\abs{\ip{a}{b}}+\norm{a_0}\norm{b_0},\qquad
+ rt+\norm{a_0}\norm{b_0}\le\norm{a}\norm{b}.
+\]
+Combining them proves the quaternionic Buzano inequality
+\begin{equation}\label{eq:buzano}
+ 2\abs{\ip{u}{a}}\abs{\ip{u}{b}}
+ \le\norm{a}\norm{b}+\abs{\ip{a}{b}}.
+\end{equation}
+This also supplies a direct proof of the estimate used in
+\cite[Theorem 2.1]{K26}. Applied to the frames, it gives
+\begin{equation}\label{eq:prod}
+ p(\alpha)q(\beta)\le M:=\left(\frac{1+c}{2}\right)^2.
+\end{equation}
+If $pq=M$ at a pair, all links in
+\[
+ 1+c=2\sqrt{pq}\le
+ \norm{\tau_\alpha}\norm{\omega_\beta}
+ +\abs{\ip{\tau_\alpha}{\omega_\beta}}\le1+c
+\]
+are equalities. Thus both frame vectors have norm one and their
+inner product has modulus $c$.
+
+Suppose now that the central lower equality holds. Since $D(c)=-\log M$,
+Lemma~\ref{lem:entropy} gives $A,B>0$ with
+\[
+ p=A\ \mu\text{-}\almosteverywhere,\qquad q=B\ \nu\text{-}\almosteverywhere,\qquad AB=M.
+\]
+Choose $\alpha_0$ and $\beta_0$ from these full-measure sets;
+such indices exist because the measures are nonzero.
+The preceding saturation argument shows that the two frames have
+norm one almost everywhere, and, on the respective full-measure sets,
+\[
+ \abs{\ip{\tau_\alpha}{\omega_{\beta_0}}}=c,
+ \qquad
+ \abs{\ip{\tau_{\alpha_0}}{\omega_\beta}}=c.
+\]
+The density integrals give $Am=Bn=1$; since $A,B>0$, these equalities
+already prove that $m,n$ are finite and positive.
+Apply Parseval to the unit vectors $\omega_{\beta_0}$ and
+$\tau_{\alpha_0}$ to obtain $c^2m=c^2n=1$. Hence $A=B=c^2$,
+and
+\[
+ c^4=\left(\frac{1+c}{2}\right)^2.
+\]
+Both square roots are nonnegative, so $2c^2=1+c$.
+Thus $(2c+1)(c-1)=0$, and $c\ge0$ forces $c=1$.
+It follows that $A=B=1$ and $m=n=1$.
+
+For almost every $\alpha$, the projection identity now gives
+\[
+ \norm{\tau_\alpha-u\ip{u}{\tau_\alpha}}^2
+ =\norm{\tau_\alpha}^2-\abs{\ip{u}{\tau_\alpha}}^2=0.
+\]
+Thus $\tau_\alpha\in u\HH$ almost everywhere.
+For an arbitrary $y\in\mathcal Q$, let $v=y-u\ip{u}{y}$.
+Then $\ip{u}{v}=0$, so $\ip{\tau_\alpha}{v}=0$ almost everywhere.
+Parseval gives $\norm{v}^2=0$. Therefore every $y$ belongs to $u\HH$,
+and $\dim_\HH\mathcal Q=1$.
+
+Conversely, in a one-dimensional quaternionic Hilbert space,
+$\abs{\ip{a}{b}}=\norm{a}\norm{b}$ for all $a,b$.
+Unit frame norms almost everywhere therefore imply $p=q=1$ almost
+everywhere. Parseval gives $m=n=1$, and the entropies vanish.
+Choosing one unit-norm index from each family shows that $c\ge1$;
+the pointwise norm bounds give $c\le1$. This proves the converse and
+simultaneous equality.
+
+Finally, an admissible state implies every frame vector is nonzero.
+Conversely, under condition 2 and pointwise nonvanishing of both frames,
+the one-dimensional inner-product formula shows that every $x\ne0$
+belongs to both coefficient domains and satisfies equality.
+\end{proof}
+
+\section{Other links and consequences}
+\begin{corollary}[Norm-sensitive bound]\label{cor:scaled}
+Suppose the two frame families have pointwise norm bounds
+$0<a\le1$ and $0<b\le1$, respectively. On the common coefficient
+domain,
+\[
+ S_\tau(x)+S_\omega(x)\ge-2\log\frac{ab+c}{2}.
+\]
+Equality holds exactly when $\dim_\HH\mathcal Q=1$,
+$\norm{\tau_\alpha}=a$ almost everywhere, and
+$\norm{\omega_\beta}=b$ almost everywhere.
+Then $m=a^{-2}$, $n=b^{-2}$ and $c=ab$.
+For $ab<1$ this strengthens the source's central lower bound strictly.
+The same statement holds over $\mathbb R$ and $\mathbb C$.
+\end{corollary}
+\begin{proof}
+Replace $(\tau,\mu)$ by $(\tau/a,a^2\mu)$ and
+$(\omega,\nu)$ by $(\omega/b,b^2\nu)$. These are 1-bounded
+Parseval frames with unchanged coefficient domains, overlap $c/(ab)$,
+and entropies $S_\tau+2\log a$ and $S_\omega+2\log b$.
+The entropy identities follow by expanding
+$-(p/a^2)\log(p/a^2)$ and using $\int p\,d\mu=1$;
+only finite constants are added, even for infinite entropy.
+Theorem~\ref{thm:main} gives the inequality and both directions
+of its equality criterion. Parseval and rank-one multiplicativity
+give the mass and overlap formulas. If $ab<1$, then
+$(ab+c)/2<(1+c)/2$, proving the strict improvement.
+\end{proof}
+
+\begin{corollary}\label{cor:upper}
+If $m,n<\infty$, upper equality
+$S_\tau(x)+S_\omega(x)=\log(mn)$ holds if and only if
+\[
+ p=1/m\quad\mu\text{-}\almosteverywhere,\qquad
+ q=1/n\quad\nu\text{-}\almosteverywhere.
+\]
+Equality in the last link $D(c)\ge0$ holds if and only if $c=1$.
+\end{corollary}
+\begin{proof}
+Since $p\le1$ and $\int p=1$, $m\ge1$; likewise $n\ge1$.
+The elementary function $f(t)=t\log t-t+1$ is nonnegative for $t>0$,
+with equality precisely at $t=1$: its derivative is $\log t$.
+Because $p\log p$ is bounded on $[0,1]$ and $m<\infty$, integration gives
+\[
+ 0\le\frac1m\int_\Omega f(mp)\,d\mu
+    =\log m-S_\tau(x).
+\]
+The gap vanishes exactly when $mp=1$ almost everywhere.
+Adding the two nonnegative gaps proves the first assertion.
+The second follows from $0\le c\le1$ and strict monotonicity of the logarithm.
+\end{proof}
+
+For example, two copies of an orthonormal basis in $\HH^2$, with
+$u=(1,1)/\sqrt2$, give $p=q=(1/2,1/2)$ and $c=1$.
+They attain the upper bound $2\log2$, but not the central lower bound $0$.
+Thus upper equality alone imposes no rank-one conclusion.
+For infinite total mass, the upper endpoint is $+\infty$;
+equality there means that at least one entropy is infinite, rather than
+the finite-mass uniformity condition of Corollary~\ref{cor:upper}.
+
+\begin{corollary}\label{cor:counting}
+For finite Parseval frames with counting measure, central lower equality
+on the common nonzero-coefficient domain occurs exactly when both frames
+consist of a single unit vector in a one-dimensional space.
+For two orthonormal bases in dimension greater than one, that lower
+inequality is strict on the common domain.
+\end{corollary}
+\begin{proof}
+Finite Parseval frames are automatically 1-bounded: applying Parseval to
+a frame vector $a$ gives $\norm{a}^4\le\norm{a}^2$.
+Theorem~\ref{thm:main} forces both counting masses to be one;
+the converse follows from its one-dimensional case.
+\end{proof}
+A nonvacuous equality example is $\mathcal Q=\HH$ with both index sets
+singletons of mass one and both frame vectors equal to $1$.
+The finite specializations retain $\mathcal Q_\tau\cap\mathcal Q_\omega$,
+as in \cite[Theorem 2.9]{K26}; the printed Corollaries 2.10--2.11 list
+$\mathcal Q_\tau$ alone, whereas the stated entropy definitions require
+nonzero coefficients for both families.
+
+\begin{corollary}\label{cor:fields}
+Replace the quaternionic space and its scalar field by a real or complex
+Hilbert space, with the same frame, measure and pointwise-domain hypotheses.
+Theorem~\ref{thm:main} and Corollaries~\ref{cor:upper}--\ref{cor:counting}
+remain true, with dimension over the corresponding scalar field.
+This gives the central lower and simultaneous equality cases in
+\cite[Question 2.4, (3)]{K23}, as well as the finite-mass upper cases.
+\end{corollary}
+\begin{proof}
+The projection identities, Cauchy--Schwarz inequalities and scalar
+entropy lemma used above hold over $\mathbb R$ and $\mathbb C$.
+The same proof, including the orthogonal residual argument, applies.
+\end{proof}
+
+\begin{corollary}\label{cor:functional}
+Let $1\le r<\infty$ and let $\{f_\alpha\}$, $\{g_\beta\}$ be 1-bounded
+continuous Parseval $r$-frames of linear functionals on a real or complex
+Banach space $X$. Thus their norms are at most one, their coefficient
+maps are measurable, and $\int\abs{f_\alpha(y)}^r\,d\mu=\norm{y}^r$,
+with the analogous identity for $g$.
+For a unit vector $u$ with all these coefficients nonzero, define
+\[
+ P(\alpha)=\abs{f_\alpha(u)}^r,\qquad
+ Q(\beta)=\abs{g_\beta(u)}^r,\qquad
+ C=\sup_{\norm{y}=1,\,\alpha,\beta}\abs{f_\alpha(y)g_\beta(y)}.
+\]
+Equality in the lower entropy bound
+$\int-P\log P+\int-Q\log Q\ge-r\log C$
+holds exactly when $P=A$ almost everywhere, $Q=B$ almost everywhere,
+and $AB=C^r$ for constants $A,B>0$.
+In particular both total masses are finite at equality.
+The same criterion holds for the dual-space frames of
+\cite[Theorem 2.12]{K23}, with coefficients
+$f_\alpha(h)=h(\tau_\alpha)$ and $g_\beta(h)=h(\omega_\beta)$ on $X^*$.
+For finite $m,n$, upper entropy equality with $\log(mn)$ holds
+exactly when $P=1/m$ and $Q=1/n$ almost everywhere.
+\end{corollary}
+\begin{proof}
+The frame identities give $\int P=\int Q=1$ and the norm bounds give
+$0<P,Q\le1$. The common admissible state gives $0<C\le1$.
+Since $PQ\le C^r$, Lemma~\ref{lem:entropy} applies with $M=C^r$.
+At equality $A\mu(\Omega)=B\nu(\Delta)=1$.
+The evaluation functionals on $X^*$ have norm at most the corresponding
+frame-vector norms, so the same argument applies to the dual formulation.
+For the upper endpoint, apply the scalar proof of
+Corollary~\ref{cor:upper} to $P$ and $Q$.
+\end{proof}
+This is a coefficient criterion for the lower endpoints in
+\cite[Questions 2.10 and 2.13]{K23} under the 1-bounded hypotheses of
+the preceding theorems. The coefficient criterion also leads to a
+geometric classification through the mass endpoint below.
+
+\begin{corollary}[Functional mass endpoint]\label{cor:mass}
+In the functional setting of Corollary~\ref{cor:functional}, assume
+$X\ne\{0\}$ and $m,n<\infty$. Equality in the other inequality of
+\cite[Theorems 2.8 and 2.12, (4)--(5)]{K23}, namely
+\[
+ (mn)^{-1/r}\le C,
+\]
+holds if and only if $\dim X=1$ and
+\[
+ \norm{f_\alpha}\le m^{-1/r},\quad
+ \norm{g_\beta}\le n^{-1/r}\quad\hbox{at every index},
+\]
+with equality in each norm bound almost everywhere.
+For the dual formulation, replace $X$ by $X^*$ and the functionals
+by the corresponding evaluation maps. Every admissible state
+then attains the functional lower entropy bound as well.
+For arbitrary total masses and an admissible state, lower entropy
+equality holds if and only if $m,n$ are finite and the same
+dimension and norm conditions hold. For a fixed pair an admissible
+equality state exists precisely when these conditions hold and
+every functional is nonzero, including at null indices.
+\end{corollary}
+\begin{proof}
+For every unit $y$, set $P_y=|f_\alpha(y)|^r$ and
+$Q_y=|g_\beta(y)|^r$. If $C^r mn=1$, then for each $\beta$,
+integration of $P_yQ_y\le C^r$ over $\alpha$ gives
+$Q_y(\beta)\le C^r m=1/n$.
+Its integral is one, so $Q_y=1/n$ almost everywhere;
+likewise $P_y=1/m$ almost everywhere.
+Homogeneity gives
+$|f_\alpha(y)|=m^{-1/r}\norm y$ almost everywhere for each $y$.
+If $X$ had a two-dimensional subspace $V$, choose a countable dense
+subset of $V$ and intersect these full-measure sets. Since $m>0$,
+one obtains an index $\alpha$ for which, by continuity,
+$|f_\alpha(y)|=m^{-1/r}\norm y$ for every $y\in V$.
+This would be an injective linear map from $V$ to its scalar field,
+an impossibility. Thus $\dim X=1$.
+For any unit $y$, the norms of the functionals are now
+$|f_\alpha(y)|$ and $|g_\beta(y)|$.
+Select an index of the second family with norm $n^{-1/r}$;
+the pointwise product bound forces $\norm{f_\alpha}\le m^{-1/r}$
+at every index. Interchanging the families gives the other bound.
+Conversely, the stated almost-everywhere equalities and pointwise
+bounds imply $C=m^{-1/r}n^{-1/r}$ in dimension one.
+The densities of every admissible unit state are $1/m$ and $1/n$,
+so Corollary~\ref{cor:functional} proves the last assertion.
+The proof applies verbatim to the evaluation maps on $X^*$.
+Finally, lower entropy equality gives constants
+$A=1/m$, $B=1/n$ and $AB=C^r$ by
+Corollary~\ref{cor:functional}; in particular $m,n$ are finite and
+$C^r mn=1$. The mass-endpoint classification therefore applies.
+Conversely, its rank-one norm profiles give the required constant
+densities and entropy equality. On a one-dimensional space every
+nonzero state has all coefficients nonzero exactly when every
+functional is nonzero, proving the existence assertion.
+\end{proof}
+The pointwise bounds in Corollary~\ref{cor:mass} are essential.
+For $X=\mathbb R$ and $r=2$, let the first family have coefficient
+multipliers $1/2$ and $1$ on indices of masses $4$ and $0$,
+and the second have multiplier $1/2$ on a single index of mass $4$.
+Both families are 1-bounded and Parseval, and both densities equal
+$1/4$ almost everywhere, but $C=1/2>(mn)^{-1/2}=1/4$.
+
+\begin{corollary}\label{cor:nonbounded}
+Continuous Parseval frames on arbitrary measure spaces need not be
+1-bounded.
+\end{corollary}
+\begin{proof}
+On the one-dimensional space, one index of mass $1/4$ carrying
+the vector $2$ is Parseval, since $(1/4)|\langle2,y\rangle|^2
+=|y|^2$, but its frame-vector norm is $2$.
+\end{proof}
+This is an obstruction to that extension, not a refutation of a claim
+asserted in \cite[p.~3, after Definition 2.2]{K23}.
+
+\begin{corollary}[Rank-one Kraus sector]\label{cor:kraus}
+The frame pairs in Theorem~\ref{thm:main} attain equality in
+\cite[Conjecture 2.14]{K26}. Over $\mathbb R$ or $\mathbb C$, the
+same pairs attain equality in \cite[Conjecture 2.5]{K23}.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives $c=1$ and both entropies zero, so
+$S_\tau+S_\omega=-2\log c=0$, the claimed Kraus endpoint.
+Corollary~\ref{cor:fields} gives the real and complex cases.
+\end{proof}
+
+\begin{corollary}[Finite functional questions]\label{cor:finitefunctional}
+For finite counting frames in a nonzero real or complex Banach space,
+the mass and central lower entropy equalities in
+\cite[Questions 1--2, Theorems 4--5, (5) and (7)]{K24}
+occur exactly in dimension one, with all first-family functional
+norms $m^{-1/r}$ and all second-family norms $n^{-1/r}$.
+Here $m,n$ denote the respective numbers of frame elements.
+The strict positivity of the lower endpoint printed in those
+theorems must be replaced by nonnegativity.
+\end{corollary}
+\begin{proof}
+Every functional in a counting Parseval $r$-frame has norm at most
+one, since $|f_j(y)|^r\le\norm y^r$ for every $y$; apply this
+also to evaluation maps for the dual formulation.
+If an admissible state exists, none of these finitely many
+functionals is zero. The complement of their kernels is dense:
+each kernel is a closed subspace with empty interior, and a finite
+intersection of open dense sets is dense. After normalization it
+is dense in the unit sphere. The supremum over the common domain
+in \cite[(5), (7)]{K24} therefore equals $C$, since the maximum
+of finitely many continuous coefficient products is continuous.
+Corollary~\ref{cor:mass} gives both equality classifications;
+counting measure has no nonempty null sets.
+For the endpoint sign, $0<C\le1$ gives $-r\log C\ge0$.
+Two singleton identity-functional frames on the scalar field
+have $C=1$ and both entropies zero. They show that strict positivity
+fails and that the replacement is sharp.
+\end{proof}
+
+The pointwise domain cannot be replaced silently by its almost-everywhere
+version. In dimension one, take $\Omega=\{a,b\}$ with masses $1,0$ and
+$\tau_a=1$, $\tau_b=0$. This is a 1-bounded Parseval frame with unit norm
+almost everywhere, but $\mathcal Q_\tau$ is empty. With counting measure,
+the different example of two identical bases and $x=e_1$ in dimension two
+has $S_\tau+S_\omega=D(1)=0$ under the convention $0\log0=0$;
+it lies outside the required common domain.
+
+\section{The companion shift-radius observation}
+The observation preceding \cite[Theorem 2.6, p.~10]{K26} concerns the
+quaternionic numerical radius of the finite right shift.
+Its value already follows from Carvalho, Diogo and Mendes
+\cite[Theorem 3.7]{CDM19}, which obtains the quaternionic numerical range
+of a real matrix by quaternionic rotations of its complex numerical range;
+such rotations preserve modulus. Their later
+\cite[Corollary 3.3]{CDM} identifies the quaternionic and complex numerical
+radii of every complex matrix. Here is an elementary
+all-dimension proof of the value, valid directly over $\HH$.
+
+\begin{proposition}\label{prop:shift}
+For $N\ge1$, let $R_N:\HH^N\to\HH^N$ be the right shift
+$R_N(z_1,\ldots,z_N)=(0,z_1,\ldots,z_{N-1})$.
+With $w_\HH(R_N)=\sup_{\norm{z}=1}\abs{\ip{z}{R_Nz}}$, one has
+\[
+ w_\HH(R_N)=\cos\frac{\pi}{N+1}.
+\]
+\end{proposition}
+\begin{proof}
+For $N=1$ the shift is zero. For $N\ge2$, put
+$\theta=\pi/(N+1)$, $v_j=\sin(j\theta)>0$ for $1\le j\le N$,
+and $v_0=v_{N+1}=0$. The sine addition formula gives
+$v_{j-1}+v_{j+1}=2\cos\theta\,v_j$.
+For arbitrary real $r_1,\ldots,r_N$, expanding both sides gives
+\[
+ \cos\theta\sum_{j=1}^N r_j^2-\sum_{j=1}^{N-1}r_jr_{j+1}
+ =\frac12\sum_{j=1}^{N-1}v_jv_{j+1}
+       \left(\frac{r_j}{v_j}-\frac{r_{j+1}}{v_{j+1}}\right)^2\ge0.
+\]
+Indeed, the coefficient of $r_j^2$ on the right is
+$(v_{j-1}+v_{j+1})/(2v_j)=\cos\theta$, with the missing endpoint
+terms zero; the cross coefficients are $-1$.
+Apply this to $r_j=\abs{z_j}$. Quaternionic norm multiplicativity
+and the triangle inequality yield
+\[
+ \abs{\ip{z}{R_Nz}}\le\sum_{j=1}^{N-1}\abs{z_j}\abs{z_{j+1}}
+ \le\cos\theta\sum_{j=1}^N\abs{z_j}^2.
+\]
+Equality is attained by the real unit vector proportional to
+$(v_1,\ldots,v_N)$, proving the formula.
+\end{proof}
+
+\section{Coverage and mathematical support}
+\small
+\begin{longtable}{@{}p{0.34\linewidth}p{0.60\linewidth}@{}}
+\toprule
+Source item & Coverage \\
+\midrule
+\cite{K26}, Question 2.12, p.~12; (11), p.~11 &
+Answered: yes, exactly the pairs of Theorem~\ref{thm:main}
+for central lower and simultaneous equality.
+Finite-mass upper equality and last link: Corollary~\ref{cor:upper}.
+Infinite-mass upper equality is interpreted as entropy divergence. \\
+\cite{K26}, Corollaries 2.10--2.11 &
+Central lower equality and strictness: Corollary~\ref{cor:counting};
+upper equality: Corollary~\ref{cor:upper}. \\
+\cite{K26}, p.~10, shift observation &
+Prior proof cited: $w_\HH(R_N)=\cos(\pi/(N+1))$.
+Reproved; prior proof implication: Carvalho--Diogo--Mendes,
+2019, Theorem 3.7 (released 4 April 2019);
+broader result, 2021, Corollary 3.3 (released 6 August 2020). \\
+\cite{K26}, Conjecture 2.14 &
+Holds with equality for the rank-one pairs of Theorem~\ref{thm:main};
+Corollary~\ref{cor:kraus}. The general conjecture is not covered. \\
+\cite{K26}, Problem 3.2 &
+The quaternionic Crouzeix problem is not covered. \\
+\cite{K23}, Question 2.4, p.~4; (3), p.~3 &
+Answered: yes, with the same classification for the central lower,
+simultaneous and finite-mass upper cases:
+Corollary~\ref{cor:fields}. \\
+\cite{K23}, Question 2.10, p.~6, (4); Question 2.13, p.~8, (5) &
+Answered: yes under the preceding 1-bounded hypotheses:
+lower-entropy coefficient criterion, Corollary~\ref{cor:functional};
+geometric lower-equality and mass-endpoint classification,
+Corollary~\ref{cor:mass};
+upper-entropy criterion, Corollary~\ref{cor:upper}'s scalar proof.
+Unbounded-frame versions are not covered. \\
+\cite{K24}, Questions 1--2, pp.~15, 17 &
+Answered: yes, precisely the rank-one equal-norm finite frames,
+Corollary~\ref{cor:finitefunctional} (mass and lower entropy endpoints).
+Upper equality: the coefficient-uniformity criterion. \\
+\cite{K24}, strict endpoint sign in (5), (7) &
+Refuted-and-corrected: $>0$ is replaced by $\ge0$;
+singleton identity frames attain zero,
+Corollary~\ref{cor:finitefunctional}. \\
+\cite{K23}, Conjecture 2.5 &
+Holds with equality in the rank-one sector above;
+Corollary~\ref{cor:kraus}. The general conjecture is not covered. \\
+\cite{K23}, p.~3, after Definition 2.2 &
+Not asserted in the source; automatic 1-boundedness fails for
+the mass-$1/4$, vector-$2$ example (Corollary~\ref{cor:nonbounded}). \\
+Smaller norm bounds in (11) &
+Not posed; proved: Corollary~\ref{cor:scaled} strengthens the
+central lower bound and classifies its equality. \\
+\cite{K26}, Theorems 2.2--2.6 &
+Operator estimates, rank-one numerical radius and polynomial
+zero bounds are not reproved here; the shift input is supplied above. \\
+\cite{K26}, Theorem 2.1 &
+Reproved; prior proof: Krishna (2026). This is the Buzano
+inequality input, not the entropy equality classification. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+The quaternionic assertions of Theorem~\ref{thm:main}, including the
+existence criterion and a one-point equality model, correspond to the declaration
+\begin{center}
+\small\texttt{D5.S3.QuantumBounds.QuaternionicDeutschEquality.result}
+\end{center}
+in the \href{https://github.com/the-omega-institute/trureturing/blob/ce81a81165df77896f51d50d0fe44bf07d190c92/D5/S3/QuantumBounds/QuaternionicDeutschEquality.lean}{pinned Lean file}.
+It proves the equivalence of \texttt{lowerEquality} and \texttt{rigid},
+the implication to \texttt{simultaneousEquality}, the exact existence
+criterion including pointwise nonvanishing, and
+\texttt{equalityModelExists}. The ambient structure is
+\texttt{RightHilbert} on a complete normed additive group with a
+right quaternionic module (implemented as a left module over the
+opposite ring); rank one is \texttt{Module.rank} over that ring.
+Its definitions retain measurable coefficients, Parseval for every
+vector, pointwise norm bounds and nonzero coefficients, the ordinary
+overlap supremum, arbitrary measures, and nonnegative
+extended-integral entropy. These are exactly the hypotheses and
+quaternionic conclusions of Theorem~\ref{thm:main}.
+The norm-sensitive bound, finite-mass upper criterion, real and complex
+extension, functional coefficient and mass criteria, and shift
+proposition have written proofs above;
+these statements are separate
+from that quaternionic declaration.
+The accompanying \texttt{verify.py} performs finite exact-arithmetic
+checks of quaternionic projection and Buzano identities, scalar
+factorization, the shift quadratic identity, and illustrative frame data,
+including the rescaled and functional mass-endpoint examples.
+Those checks support the algebra and examples; the all-parameter results
+are proved in the text.
+
+\begin{thebibliography}{9}
+\bibitem{K24}
+K. Mahesh Krishna,
+\emph{Functional Deutsch uncertainty principle},
+Journal of Classical Analysis \textbf{23}(1) (2024), 11--18,
+\href{https://doi.org/10.7153/jca-2024-23-02}{doi:10.7153/jca-2024-23-02};
+\href{https://arxiv.org/abs/2309.00266v1}{arXiv:2309.00266v1}.
+
+\bibitem{K26}
+K. Mahesh Krishna,
+\emph{Quaternionic Buzano-Dragomir Inequality and Deutsch Entropic
+Uncertainty Principle}, arXiv:2610.35881v1 (2026),
+\href{https://arxiv.org/abs/2610.35881v1}{arXiv record}.
+
+\bibitem{K23}
+K. Mahesh Krishna,
+\emph{Continuous Deutsch Uncertainty Principle and Continuous Kraus
+Conjecture}, arXiv:2310.01450v1 (2023),
+\href{https://arxiv.org/abs/2310.01450v1}{arXiv record}.
+
+\bibitem{CDM19}
+Lu\'{i}s Carvalho, Cristina Diogo and S\'{e}rgio Mendes,
+\emph{A bridge between quaternionic and complex numerical ranges},
+Linear Algebra and its Applications \textbf{581} (2019), 496--504,
+\href{https://doi.org/10.1016/j.laa.2019.07.022}{doi:10.1016/j.laa.2019.07.022};
+\href{https://arxiv.org/abs/1904.02757v1}{arXiv:1904.02757v1}, Theorem 3.7.
+
+\bibitem{CDM}
+Lu\'{i}s Carvalho, Cristina Diogo and S\'{e}rgio Mendes,
+\emph{Quaternionic numerical range of complex matrices},
+Linear Algebra and its Applications \textbf{620} (2021), 168--181,
+\href{https://doi.org/10.1016/j.laa.2021.02.030}{doi:10.1016/j.laa.2021.02.030};
+\href{https://arxiv.org/abs/2008.02850v1}{arXiv:2008.02850v1}, Corollary 3.3.
+\end{thebibliography}
+
+\bigskip
+\noindent\small\textcopyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

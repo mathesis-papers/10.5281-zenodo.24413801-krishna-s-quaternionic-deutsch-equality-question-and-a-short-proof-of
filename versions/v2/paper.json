@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 109317,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "6833253105cb85d9ae544cd981b38205de745a658bcbe40dcc448a98a848ac28",
+      "sha256": "6833253105cb85d9ae544cd981b38205de745a658bcbe40dcc448a98a848ac28"
+    },
+    "source": {
+      "bytes": 18386,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "59688341f9c09ab9914f92a396ff29c30f2e966508d9b6b12c40c4c88b5fc858",
+      "sha256": "59688341f9c09ab9914f92a396ff29c30f2e966508d9b6b12c40c4c88b5fc858"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the central lower-equality part of K. Mahesh Krishna's Question 2.12, arXiv:2610.35881v1, p. 12, concerning Theorem 2.9, (11), by entropy saturation and Parseval rigidity, and give an alternative proof of the shift-radius consequence of Carvalho, Diogo and Mendes (2019, Theorem 3.7; 2021, Corollary 3.3). On the pointwise nonzero-coefficient domain, lower equality holds exactly in quaternionic dimension one with both frames unit norm almost everywhere; every link is then an equality. A norm-sensitive strengthening has the same rigidity after rescaling. We give the finite-mass upper criterion, the real and complex counterpart for Krishna's Question 2.4, arXiv:2310.01450v1, p. 4, and geometric lower-equality and mass-endpoint criteria for its functional Questions 2.10 and 2.13 under their preceding 1-bounded hypotheses.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "lean_source": {
+      "revision": "ce81a81165df77896f51d50d0fe44bf07d190c92",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ce81a81165df77896f51d50d0fe44bf07d190c92/D5/S3/QuantumBounds/QuaternionicDeutschEquality.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 109317,
+      "sha256": "6833253105cb85d9ae544cd981b38205de745a658bcbe40dcc448a98a848ac28",
+      "url": "/api/v1/collected-papers/quaternionic-deutsch-equality/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-23T16:23:26.640460455Z",
+    "record": "quaternionic-deutsch-equality",
+    "repository_name": "quaternionic-deutsch-equality",
+    "source": {
+      "bytes": 18386,
+      "sha256": "59688341f9c09ab9914f92a396ff29c30f2e966508d9b6b12c40c4c88b5fc858",
+      "url": "/api/v1/collected-papers/quaternionic-deutsch-equality/files/source?version=2"
+    },
+    "title": "Krishna's quaternionic Deutsch equality question and a short proof of Carvalho–Diogo–Mendes's shift consequence",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-23T16:23:26.640460455Z",
+        "revision": "2",
+        "version": 2
+      }
+    ],
+    "work": "quaternionic-deutsch-equality"
+  }
+}
