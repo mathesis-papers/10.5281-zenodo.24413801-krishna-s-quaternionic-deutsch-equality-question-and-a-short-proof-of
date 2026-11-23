@@ -5,13 +5,15 @@
 We answer the central lower-equality part of K. Mahesh Krishna's Question 2.12, arXiv:2610.35881v1, p. 12, concerning Theorem 2.9, (11), by entropy saturation and Parseval rigidity, and give an alternative proof of the shift-radius consequence of Carvalho, Diogo and Mendes (2019, Theorem 3.7; 2021, Corollary 3.3). On the pointwise nonzero-coefficient domain, lower equality holds exactly in quaternionic dimension one with both frames unit norm almost everywhere; every link is then an equality. A norm-sensitive strengthening has the same rigidity after rescaling. We give the finite-mass upper criterion, the real and complex counterpart for Krishna's Question 2.4, arXiv:2310.01450v1, p. 4, and geometric lower-equality and mass-endpoint criteria for its functional Questions 2.10 and 2.13 under their preceding 1-bounded hypotheses.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24413802](https://doi.org/10.5281/zenodo.24413802)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24413801](https://doi.org/10.5281/zenodo.24413801)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [quaternionic-deutsch-equality](https://mathesis-omega-research.apps.chrono-ai.fun/papers/quaternionic-deutsch-equality?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Krishna's quaternionic Deutsch equality question and a short proof of Carvalho–Diogo–Mendes's shift consequence. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/quaternionic-deutsch-equality?version=2
+Haobo Ma, Wenlin Zhang (2026). Krishna's quaternionic Deutsch equality question and a short proof of Carvalho–Diogo–Mendes's shift consequence. Mathesis, version 2. https://doi.org/10.5281/zenodo.24413802
 
 ## Statement progress
 
