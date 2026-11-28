@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24413801",
     "current_version": 2,
     "doi": "10.5281/zenodo.24413802",
+    "kind": "note",
     "lean_source": {
       "revision": "ce81a81165df77896f51d50d0fe44bf07d190c92",
       "url": "https://github.com/the-omega-institute/trureturing/blob/ce81a81165df77896f51d50d0fe44bf07d190c92/D5/S3/QuantumBounds/QuaternionicDeutschEquality.lean"
@@ -55,10 +56,12 @@
     "title": "Krishna's quaternionic Deutsch equality question and a short proof of Carvalho–Diogo–Mendes's shift consequence",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-23T16:23:26.640460455Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "quaternionic-deutsch-equality"
