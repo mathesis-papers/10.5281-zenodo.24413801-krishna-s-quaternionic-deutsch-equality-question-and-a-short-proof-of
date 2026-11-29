@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "quaternionic-deutsch-equality",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/quaternionic-deutsch-equality",
-  "site_url": "https://papers.trureturing.org/quaternionic-deutsch-equality/",
   "doi": "10.5281/zenodo.24413802",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/quaternionic-deutsch-equality",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/quaternionic-deutsch-equality/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "quaternionic-deutsch-equality"
 }
